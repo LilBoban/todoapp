@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_margin="8dp"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_margin="16dp">
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/itemTaskTitle"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            tools:text="Sample task"
+            android:textStyle="bold"
+            android:textSize="16sp"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toStartOf="@id/item_task_status"/>
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/itemTaskDescription"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            tools:text="@tools:sample/lorem/random"
+            tools:lines="4"
+            android:textSize="12sp"
+            app:layout_constraintTop_toBottomOf="@id/itemTaskTitle"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toStartOf="@id/item_task_status"
+            />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/itemStartTime"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            tools:text="@tools:sample/date/ddmmyy"
+            app:layout_constraintTop_toBottomOf="@id/itemTaskDescription"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toStartOf="@id/item_task_separator"
+            />
+
+        <View
+            android:id="@+id/item_task_separator"
+            android:layout_width="8dp"
+            android:layout_height="8dp"
+            android:background="@drawable/circle"
+            app:layout_constraintTop_toTopOf="@id/itemStartTime"
+            app:layout_constraintBottom_toBottomOf="@id/itemStartTime"
+            app:layout_constraintStart_toEndOf="@id/itemStartTime"
+            app:layout_constraintEnd_toStartOf="@id/itemEndTime"/>
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/itemEndTime"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            tools:text="@tools:sample/date/ddmmyy"
+            android:layout_marginTop="16dp"
+            app:layout_constraintStart_toEndOf="@id/item_task_separator"
+            app:layout_constraintTop_toBottomOf="@id/itemTaskDescription"
+            app:layout_constraintEnd_toEndOf="parent"
+            />
+        <com.google.android.material.chip.Chip
+            android:id="@+id/item_task_status"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            tools:text="TODO"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"/>
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</com.google.android.material.card.MaterialCardView>
