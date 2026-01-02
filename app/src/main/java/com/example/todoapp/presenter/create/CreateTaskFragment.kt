@@ -48,13 +48,25 @@ class CreateTaskFragment: Fragment(R.layout.fragment_create_task) {
                 start = it.first,
                 end = it.second
             )
+
+            val formatter = java.text.SimpleDateFormat("dd.MM.yyyy", java.util.Locale.getDefault())
+            val startString = formatter.format(java.util.Date(it.first))
+            val endString = formatter.format(java.util.Date(it.second))
+
+            binding.newTaskDateInterval.editText?.setText("$startString - $endString")
         }
 
         binding.newTaskToolbar.setOnMenuItemClickListener {
-            viewModel.createTask(
-                title = binding.newTaskTitle.editText?.text.toString(),
-                description=binding.newTaskDescription.editText?.text.toString()
-            )
+            val title = binding.newTaskTitle.editText?.text.toString()
+            val description = binding.newTaskDescription.editText?.text.toString()
+            val dateText = binding.newTaskDateInterval.editText?.text.toString()
+
+            if (title.isBlank() || description.isBlank() || dateText.isBlank()) {
+                android.widget.Toast.makeText(requireContext(), "Эээ поля заполни да", android.widget.Toast.LENGTH_SHORT).show()
+            } else {
+                viewModel.createTask(title, description)
+                findNavController().popBackStack()
+            }
             true
         }
     }

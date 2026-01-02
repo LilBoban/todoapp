@@ -8,6 +8,7 @@ import com.example.todoapp.data.model.TaskEntity
 import com.example.todoapp.data.model.TaskState
 import com.example.todoapp.domain.GetTaskUseCase
 import com.example.todoapp.domain.UpdateTaskStateUseCase
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
@@ -20,7 +21,7 @@ class MainViewModel @Inject constructor(
         get() = _tasks
 
     init {
-        viewModelScope.launch {
+        viewModelScope.launch(Dispatchers.IO) {
             val tasks = getTaskUseCase().collect{
                 _tasks.postValue(it)
             }

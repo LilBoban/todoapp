@@ -5,6 +5,7 @@ import androidx.lifecycle.viewModelScope
 import com.example.todoapp.data.model.TaskEntity
 import com.example.todoapp.data.model.TaskState
 import com.example.todoapp.domain.CreateTaskUseCase
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
@@ -18,7 +19,7 @@ class CreateViewModel @Inject constructor(
         title: String?,
         description: String?,
     ){
-        viewModelScope.launch {
+        viewModelScope.launch(Dispatchers.IO) {
             createTaskUseCase(
                 TaskEntity(
                     title=title!!,

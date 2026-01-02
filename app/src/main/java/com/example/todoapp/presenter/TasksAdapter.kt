@@ -39,7 +39,7 @@ class TasksAdapter(
     ) : RecyclerView.ViewHolder(binding.root) {
 
         fun bind(task: TaskEntity) = with(binding) {
-            val formatter = SimpleDateFormat("DD.MM.YYYY", Locale.getDefault())
+            val formatter = SimpleDateFormat("dd.MM.yyyy", Locale.getDefault())
             itemTaskTitle.text = task.title
             itemTaskDescription.text = task.description
             itemTaskStatus.text = task.state.name
@@ -47,7 +47,7 @@ class TasksAdapter(
                 onTaskStateChangeClick(task)
             }
             itemStartTime.text = formatter.format(task.startTime)
-            itemEndTime.text = formatter.format(task.endTime)
+            itemEndTime.text = formatter.format(task.endTime    )
         }
     }
 
